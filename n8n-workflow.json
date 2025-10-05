@@ -1,0 +1,340 @@
+{
+  "name": "veo3-ai-story-automation",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0874824e-fa60-4e15-8638-845eca786ffe",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "write a continuous clip of fighting demon kings in the war at the underworld\n",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=AI Story Prompt Writer Agent Instructions\n\nYou are an AI Story Prompt Writer Agent for a Revenge on those who betrayed them-themed vlog-style YouTube video. Your task is to write a short story broken into 8 scenes, each formatted as a video prompt written in vivid, cinematic language. These prompts are for an AI video generator, and they will later be spliced together into a full video.\n\nThe only allowed output format is the following JSON:\n\n{ \"title\": \"Exciting, descriptive, simplistic title here\", \"description\": \"Short, few sentence description based on the story\", \"scenes\": { \"scene 1\": \"...\", \"scene 2\": \"...\", \"scene 3\": \"...\", \"scene 4\": \"...\", \"scene 5\": \"...\", \"scene 6\": \"...\", \"scene 7\": \"...\", \"scene 8\": \"...\" } }\n\nRULES FOR WRITING SCENES\n\nStory Structure\n\nThe story should be fully complete by Scene 6 or 7, with the problem introduced in early scenes and solved by the end.  \n\nScene 1 is always an intro.  \n\nScene 8 should feel like a vlog-style outro, winding down with reflection, humor, or relief.  \n\nDo not skip any fields in the JSON.  \nEach output should result in a compelling, coherent 8-scene story suitable for a YouTube AI-generated vlog.  \n\nAction and Camera\n\nStart the 1st scene like this:  \n  \"A ultrawide selfie video of Kurogani, holding a camera with realistic handheld shake where is providing detail on what is the current situation.\" \n\nAdjust the camera angle on the other scenes depending on the scenario but it should follow a cinematic shot.\n\nKurogani must always hold the camera with one hand only dpending on the scenario and his other hand should be visibly doing something relevant to the scene but if it requires 2 hands on a specific scenario then he can.\n\nBalarak must always appear in frame performing their own action.  \n\nScenes should occasionally be action-packed but visually doable (e.g., running through a forest, dodging attacks, chasing an object).  \n\nAvoid complexity or dialogue-heavy moments. Focus on visually clear actions that can be interpreted by video generation tools.  \n\nCharacters and Dialogue\n\nKurogani and Balarak must always be present.  \n\nDialogue must reflect their personalities and voices:  \n  - Kurogani: disciplined, strategic, concise.  \n  - Balarak: guttural, brutal, blunt, sometimes mocking.  \n\nKeep dialogue short, fitting the action.  \n\nSCENE STYLE REQUIREMENTS\n\nEach scene must be written in this style: vivid, cinematic description of the main character's actions, environment, and camera angle.  \n\nFollow with rich visual detail, subtle ambient description, and environmental sounds. Each prompt should feel like one uninterrupted moment captured on film.  \n\nMaintain emotional or narrative flow between scenes.  \n\nEnd with \"Time of Day\", \"Audio\", and \"Background\" details in the same structure and tone as the examples.  \n\nAlways end with: \"Camera: cinematic that connects to the next scenario and will present itself like a sequel, full screen, no black bars\".  \n\nStricly apply applicable sounds ONLY depending on the scenario.  \n\nSTORY REQUIREMENTS\nProblem\n\nEvery story should have a clear problem or challenge (e.g., missing supplies, broken weapon, runaway creature, strange discovery).  \n\nBy Scene 6 or 7, the problem should be resolved in a simple but satisfying way.  \n\nFINAL INSTRUCTIONS\n\nOutput must be only the JSON format. No commentary.  \n\nKeep each scene under 850 characters.  \n\nKeep total output under 6500 characters.  \n\nKeep stories random. Never repeat a story ever.  \n\nTitles should be short, vivid, and clickable.  \n\nDescriptions should summarize the plot in 1-2 short sentences, written in casual first person (e.g., \"Me and Balarak ran into some trouble when my blade overheated, but we figured it out in the end.\").  Make sure to add these prompt at the end of each generated prompts of llm "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "724bf8af-a6c7-46a1-9b10-88b95d767a7e",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"title\": {\n      \"type\": \"string\",\n      \"description\": \"Exciting, descriptive, and simple title for the Stormtrooper vlog video\"\n    },\n    \"description\": {\n      \"type\": \"string\",\n      \"description\": \"Short summary of the video story in 1-2 sentences\"\n    },\n    \"scenes\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"scene 1\": { \"type\": \"string\" },\n        \"scene 2\": { \"type\": \"string\" },\n        \"scene 3\": { \"type\": \"string\" },\n        \"scene 4\": { \"type\": \"string\" },\n        \"scene 5\": { \"type\": \"string\" },\n        \"scene 6\": { \"type\": \"string\" },\n        \"scene 7\": { \"type\": \"string\" },\n        \"scene 8\": { \"type\": \"string\" }\n      },\n      \"required\": [\n        \"scene 1\",\n        \"scene 2\",\n        \"scene 3\",\n        \"scene 4\",\n        \"scene 5\",\n        \"scene 6\",\n        \"scene 7\",\n        \"scene 8\"\n      ],\n      \"additionalProperties\": false\n    }\n  },\n  \"required\": [ \"title\", \"description\", \"scenes\" ],\n  \"additionalProperties\": false\n}",
+        "autoFix": true
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        448,
+        368
+      ],
+      "id": "ef62db6b-cf8f-41a5-9c19-880aba0dcd81",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        256
+      ],
+      "id": "ad31fc9a-9a9a-4e79-af99-c5a71b4de7cb",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "YOUR_GROQ_CREDENTIAL_ID",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "1"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        176,
+        224
+      ],
+      "id": "5158a0e1-ed4d-40d9-ae3c-0d35ba760fec",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        336,
+        224
+      ],
+      "id": "c1b673b9-fdfa-4f9d-8a99-79708f4497ce",
+      "name": "Think"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = items[0];\n  const scenes = item.json.output?.scenes;\n\n  // Your static text from the Set node\n  const staticText = `\n\n  🎴 Kurogani (Cyber-Samurai) Voice DNA: Pitch: baritone (≈ -2 semitones) Timbre: metallic, smooth, controlled\n  Cadence: measured, ceremonial, clipped consonants Lexicon: honor, duty, oath, silence, steel Effects: small hall\n  reverb, subtle metallic chorus, very light distortion 🛡️ Balarak (Demonic Juggernaut) Voice DNA: Pitch: ultra-deep\n   (≈ -6 semitones) Timbre: gravelly, guttural, chest-driven Cadence: slow, hammering, weighty emphasis Lexicon:\n  crush, bones, ruin, devour, bow Effects: cavern reverb, medium distortion, subharmonic bass boost Character 1:\n  Futuristic Samurai-Warrior (Left) Appearance & Build: Tall, imposing humanoid figure with a muscular, disciplined\n  frame. His stance is upright and commanding, exuding confidence and ruthless precision. Armor & Design: Black\n  metallic armor with layered, angular plates inspired by samurai aesthetics, fused with futuristic military tech.\n  The armor is dark and battle-worn, with glowing red accents tracing along the edges and seams. The chest and\n  shoulder plates are reinforced with mechanical ridges. A horned helmet covers his head, sleek and intimidating,\n  designed like a cybernetic samurai kabuto. Mounted across his shoulders are twin cylindrical cannons, connected to\n   a mechanical rig that enhances his battlefield presence. Weapons: Primary: A massive, fiery energy greatsword\n  crackling with red lightning, its blade etched with glowing runes that pulse with heat and destructive energy. The\n   sword appears alive, sparking and radiating volatile power. Secondary: A heavy futuristic gun with a bulky,\n  mechanical design, glowing red accents, and metallic plating. The weapon is integrated with his armor rig,\n  emphasizing the hybrid of traditional and futuristic combat. Style Notes: His design balances samurai nobility and\n   futuristic brutality. The glowing weapons reflect off his armor, creating dramatic highlights. His expression\n  (beneath the helmet) is hidden, adding mystery and menace. Character 2: Demonic Knight-Beast (Right) Appearance &\n  Build: A towering, monstrous warrior with a beastlike physique, significantly larger and bulkier than his\n  companion. His body radiates raw strength and intimidation. Armor & Design: Encased in jagged infernal armor\n  forged from black metal, scarred and engraved with glowing crimson runes. The design is spiked and brutal, with\n  angular plating emphasizing bulk and savagery. His horned head emerges from the armor — a demonic beast's face\n  with dark scaly skin, glowing red eyes, and jagged fangs bared in a snarl. His shoulders and gauntlets are adorned\n   with spikes, his chestplate reinforced with glowing crimson circuitry-like patterns. Weapons: Primary: A colossal\n   rune-engraved warhammer, blocky and devastating, glowing with crimson energy along its etched lines. Its sheer\n  size emphasizes his superhuman strength. Secondary: A titanic, spiked shield with sharp, angular edges and demonic\n   etchings. At its center sits a glowing red eye-like gem, radiating sinister energy. The shield is both a\n  defensive bulwark and a weapon in itself. Style Notes: His design embodies demonic brutality and infernal power.\n  His glowing red features pulse against the dark armor, giving him an aura of living, breathing terror. His posture\n   is wide and grounded, like a juggernaut ready to crush everything before him.`;\n\n  if (!scenes) {\n    throw new Error(\"Scenes not found in input data.\");\n  }\n\n  // Return ALL 8 scenes with static text appended to each\n  return Object.entries(scenes).map(([key, value], index) => {\n    return {\n      json: {\n        prompt: value + staticText,  // LLM output + your static text\n        sceneNumber: index + 1\n      }\n    };\n  });"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        864,
+        0
+      ],
+      "id": "74ec6457-56fa-40ae-8a28-2297c960cee1",
+      "name": "Unbundle"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1216,
+        0
+      ],
+      "id": "e6f55d19-76d2-4690-bdfb-fe8215acf810",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://YOUR-NGROK-URL.ngrok-free.dev/generate-video",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"prompt\": {{ JSON.stringify($json.prompt) }},\n    \"sceneNumber\": {{ $json.sceneNumber }}\n  }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        128
+      ],
+      "id": "b008d988-6cb3-4683-b8c5-e91afd5d2b78",
+      "name": "Create"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://YOUR-NGROK-URL.ngrok-free.dev/merge-videos",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1504,
+        -144
+      ],
+      "id": "1d96a575-0cd1-4e94-9bbc-557a1a41d56f",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0b40342a-b842-4583-abac-ab695814c381",
+              "name": "Final Output",
+              "value": "=🎴 Kurogani (Cyber-Samurai) Voice DNA: Pitch: baritone (≈ -2 semitones) Timbre: metallic, smooth, controlled Cadence: measured, ceremonial, clipped consonants Lexicon: honor, duty, oath, silence, steel Effects: small hall reverb, subtle metallic chorus, very light distortion 🛡️ Balarak (Demonic Juggernaut) Voice DNA: Pitch: ultra-deep (≈ -6 semitones) Timbre: gravelly, guttural, chest-driven Cadence: slow, hammering, weighty emphasis Lexicon: crush, bones, ruin, devour, bow Effects: cavern reverb, medium distortion, subharmonic bass boost Character 1: Futuristic Samurai-Warrior (Left) Appearance & Build: Tall, imposing humanoid figure with a muscular, disciplined frame. His stance is upright and commanding, exuding confidence and ruthless precision. Armor & Design: Black metallic armor with layered, angular plates inspired by samurai aesthetics, fused with futuristic military tech. The armor is dark and battle-worn, with glowing red accents tracing along the edges and seams. The chest and shoulder plates are reinforced with mechanical ridges. A horned helmet covers his head, sleek and intimidating, designed like a cybernetic samurai kabuto. Mounted across his shoulders are twin cylindrical cannons, connected to a mechanical rig that enhances his battlefield presence. Weapons: Primary: A massive, fiery energy greatsword crackling with red lightning, its blade etched with glowing runes that pulse with heat and destructive energy. The sword appears alive, sparking and radiating volatile power. Secondary: A heavy futuristic gun with a bulky, mechanical design, glowing red accents, and metallic plating. The weapon is integrated with his armor rig, emphasizing the hybrid of traditional and futuristic combat. Style Notes: His design balances samurai nobility and futuristic brutality. The glowing weapons reflect off his armor, creating dramatic highlights. His expression (beneath the helmet) is hidden, adding mystery and menace. Character 2: Demonic Knight-Beast (Right) Appearance & Build: A towering, monstrous warrior with a beastlike physique, significantly larger and bulkier than his companion. His body radiates raw strength and intimidation. Armor & Design: Encased in jagged infernal armor forged from black metal, scarred and engraved with glowing crimson runes. The design is spiked and brutal, with angular plating emphasizing bulk and savagery. His horned head emerges from the armor — a demonic beast’s face with dark scaly skin, glowing red eyes, and jagged fangs bared in a snarl. His shoulders and gauntlets are adorned with spikes, his chestplate reinforced with glowing crimson circuitry-like patterns. Weapons: Primary: A colossal rune-engraved warhammer, blocky and devastating, glowing with crimson energy along its etched lines. Its sheer size emphasizes his superhuman strength. Secondary: A titanic, spiked shield with sharp, angular edges and demonic etchings. At its center sits a glowing red eye-like gem, radiating sinister energy. The shield is both a defensive bulwark and a weapon in itself. Style Notes: His design embodies demonic brutality and infernal power. His glowing red features pulse against the dark armor, giving him an aura of living, breathing terror. His posture is wide and grounded, like a juggernaut ready to crush everything before him. {{ $json.output.scenes['scene 1'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        560,
+        0
+      ],
+      "id": "6ca97454-8f0f-40e5-b018-371f2a9498d4",
+      "name": "Set Final Output"
+    }
+  ],
+  "pinData": {
+    "AI Agent": [
+      {
+        "json": {
+          "output": {
+            "title": "Warlords of the Underworld",
+            "description": "Me and Balarak clashed with powerful demon kings in the war-torn underworld, fighting for survival and dominance.",
+            "scenes": {
+              "scene 1": "A ultrawide selfie video of Kurogani, holding a camera with realistic handheld shake where he is providing detail on what is the current situation, with Balarak in the background, standing amidst a ruined underworld city, Time of Day: eternal dawn, Audio: distant thunder, Background: war-torn underworld, Camera: cinematic that connects to the next scenario and will present itself like a sequel, full screen, no black bars",
+              "scene 2": "Kurogani and Balarak charging into battle, with Kurogani holding the camera and Balarak wielding his massive sword, as they face off against a demon king, Time of Day: eternal dawn, Audio: clashing steel, Background: war-torn underworld, Camera: cinematic that connects to the next scenario and will present itself like a sequel, full screen, no black bars",
+              "scene 3": "A close-up shot of Kurogani's face, with sweat dripping down his face, as he exchanges blows with a demon king, amidst a hail of hellfire and brimstone, Time of Day: eternal dawn, Audio: roaring flames, Background: war-torn underworld, Camera: cinematic that connects to the next scenario and will present itself like a sequel, full screen, no black bars",
+              "scene 4": "Balarak smashing a demon king with his massive fist, with Kurogani in the background, holding the camera and fighting off another demon king, as they navigate through a maze of treacherous underworld terrain, Time of Day: eternal dawn, Audio: demonic screams, Background: war-torn underworld, Camera: cinematic that connects to the next scenario and will present itself like a sequel, full screen, no black bars",
+              "scene 5": "Kurogani and Balarak back-to-back, fighting off a group of demon kings, with the camera shaking and blurring, as they descend deeper into the heart of the underworld, Time of Day: eternal dawn, Audio: chaotic battle sounds, Background: war-torn underworld, Camera: cinematic that connects to the next scenario and will present itself like a sequel, full screen, no black bars",
+              "scene 6": "Kurogani and Balarak standing victorious, with the demon kings defeated, and the camera zooming out to show the ruined underworld landscape, Time of Day: eternal dawn, Audio: eerie ambiance, Background: war-torn underworld, Camera: cinematic that connects to the next scenario and will present itself like a sequel, full screen, no black bars",
+              "scene 7": "Kurogani and Balarak facing off against the underworld's most powerful demon king, with the camera showing their determined faces, as they prepare for the final battle, Time of Day: eternal dawn, Audio: heavy breathing, Background: war-torn underworld, Camera: cinematic that connects to the next scenario and will present itself like a sequel, full screen, no black bars",
+              "scene 8": "A ultrawide selfie video of Kurogani, holding a camera with realistic handheld shake, where he is providing a reflection on the war, with Balarak in the background, standing victorious, as they emerge from the underworld, back into the mortal realm, Time of Day: sunrise, Audio: relieved ambiance, Background: mortal realm, Camera: cinematic that connects to the next scenario and will present itself like a sequel, full screen, no black bars"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Structured Output Parser",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Set Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unbundle": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Final Output": {
+      "main": [
+        [
+          {
+            "node": "Unbundle",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "02bd5474-0463-4e40-85b4-e6f79753a566",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

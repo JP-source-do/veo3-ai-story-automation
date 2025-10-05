@@ -1,0 +1,41 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Node modules
+node_modules/
+package-lock.json
+
+# Chrome/Puppeteer data
+flow-browser-profile/
+../automation/flow-browser-profile/
+
+# Generated videos
+videos/*.mp4
+output/*.mp4
+temp/
+
+# Error screenshots
+error_*.png
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Credentials and sensitive data
+credentials.json
+*-credentials.json
+ngrok.yml
